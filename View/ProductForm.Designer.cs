@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             dgvProduct = new DataGridView();
-            button5 = new Button();
+            btn_Reset = new Button();
             btnDelete = new Button();
             btnUpdate = new Button();
             btnRefresh = new Button();
@@ -52,18 +52,19 @@
             dgvProduct.Size = new Size(488, 150);
             dgvProduct.TabIndex = 19;
             // 
-            // button5
+            // btn_Reset
             // 
-            button5.Location = new Point(527, 35);
-            button5.Name = "button5";
-            button5.Size = new Size(75, 23);
-            button5.TabIndex = 14;
-            button5.Text = "button5";
-            button5.UseVisualStyleBackColor = true;
+            btn_Reset.Location = new Point(509, 35);
+            btn_Reset.Name = "btn_Reset";
+            btn_Reset.Size = new Size(93, 23);
+            btn_Reset.TabIndex = 14;
+            btn_Reset.Text = "Reset Counter";
+            btn_Reset.UseVisualStyleBackColor = true;
+            btn_Reset.Click += btn_Reset_Click;
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(422, 35);
+            btnDelete.Location = new Point(415, 35);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(75, 23);
             btnDelete.TabIndex = 13;
@@ -168,7 +169,7 @@
             Controls.Add(txtTitle);
             Controls.Add(lblTitle);
             Controls.Add(dgvProduct);
-            Controls.Add(button5);
+            Controls.Add(btn_Reset);
             Controls.Add(btnDelete);
             Controls.Add(btnUpdate);
             Controls.Add(btnRefresh);
@@ -183,7 +184,7 @@
         #endregion
 
         private DataGridView dgvProduct;
-        private Button button5;
+        private Button btn_Reset;
         private Button btnDelete;
         private Button btnUpdate;
         private Button btnRefresh;

@@ -32,7 +32,7 @@
             btnRefresh = new Button();
             btnUpdate = new Button();
             btnDelete = new Button();
-            button5 = new Button();
+            btn_Reset = new Button();
             label1 = new Label();
             label2 = new Label();
             txtFName = new TextBox();
@@ -74,7 +74,7 @@
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(421, 26);
+            btnDelete.Location = new Point(411, 26);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(75, 23);
             btnDelete.TabIndex = 3;
@@ -82,14 +82,15 @@
             btnDelete.UseVisualStyleBackColor = true;
             btnDelete.Click += btnDelete_Click;
             // 
-            // button5
+            // btn_Reset
             // 
-            button5.Location = new Point(526, 26);
-            button5.Name = "button5";
-            button5.Size = new Size(75, 23);
-            button5.TabIndex = 4;
-            button5.Text = "button5";
-            button5.UseVisualStyleBackColor = true;
+            btn_Reset.Location = new Point(502, 26);
+            btn_Reset.Name = "btn_Reset";
+            btn_Reset.Size = new Size(99, 23);
+            btn_Reset.TabIndex = 4;
+            btn_Reset.Text = "Reset Counter";
+            btn_Reset.UseVisualStyleBackColor = true;
+            btn_Reset.Click += btn_Reset_Click;
             // 
             // label1
             // 
@@ -153,7 +154,7 @@
             Controls.Add(txtFName);
             Controls.Add(label2);
             Controls.Add(label1);
-            Controls.Add(button5);
+            Controls.Add(btn_Reset);
             Controls.Add(btnDelete);
             Controls.Add(btnUpdate);
             Controls.Add(btnRefresh);
@@ -171,7 +172,7 @@
         private Button btnRefresh;
         private Button btnUpdate;
         private Button btnDelete;
-        private Button button5;
+        private Button btn_Reset;
         private Label label1;
         private Label label2;
         private TextBox txtFName;

@@ -42,6 +42,7 @@ namespace View
                 Quantity = int.Parse(txtQuantity.Text),
             };
             _productApplicationService.Post(postProductDto);
+            dgvProduct.DataSource = _productApplicationService.GetAllProduct();
             MessageBox.Show("saving is done!");
 
         }
@@ -56,6 +57,7 @@ namespace View
                 Quantity = int.Parse(txtQuantity.Text),
             };
             _productApplicationService.Update(updateProductDto);
+            dgvProduct.DataSource = _productApplicationService.GetAllProduct();
             MessageBox.Show("Updating is done!");
         }
 
@@ -73,7 +75,7 @@ namespace View
             };
 
             _productApplicationService.Delete(deleteProductDto);
-
+            dgvProduct.DataSource = _productApplicationService.GetAllProduct();
             MessageBox.Show("Product Deleted Successfully!");
 
 
@@ -93,6 +95,11 @@ namespace View
                 txtUnitPrice.Text = dgvProduct.Rows[e.RowIndex].Cells[2].Value.ToString();
                 txtQuantity.Text = dgvProduct.Rows[e.RowIndex].Cells[3].Value.ToString();
             }
+        }
+
+        private void btn_Reset_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Comming Soon!");
         }
     }
 }

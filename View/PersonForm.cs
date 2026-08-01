@@ -22,12 +22,14 @@ namespace View
             _personApplicationService = new PersonApplicationService();
         }
 
+
         private void btnRefresh_Click(object sender, EventArgs e)
         {
             dgvPerson.DataSource = _personApplicationService.GetAllPerson();
             MessageBox.Show("fetching is done!");
+            btnDelete.Enabled = true;
         }
-        
+
 
         private void btnSave_Click(object sender, EventArgs e)
         {
@@ -37,6 +39,7 @@ namespace View
                 LastName = txtLName.Text,
             };
             _personApplicationService.Post(postPersonDto);
+            btnDelete.Enabled = false;
             dgvPerson.DataSource = _personApplicationService.GetAllPerson();
             MessageBox.Show("saving is done!");
 
@@ -49,7 +52,7 @@ namespace View
                 Id = _selectedPersonId,
                 FirstName = txtFName.Text,
                 LastName = txtLName.Text,
-               
+
             };
             _personApplicationService.Update(updatePersonDto);
             dgvPerson.DataSource = _personApplicationService.GetAllPerson();
@@ -74,7 +77,7 @@ namespace View
 
             MessageBox.Show("Person Deleted Successfully!");
 
-       
+
         }
 
         private void btnBack_Click(object sender, EventArgs e)
@@ -90,6 +93,11 @@ namespace View
                 txtFName.Text = dgvPerson.Rows[e.RowIndex].Cells[1].Value.ToString();
                 txtLName.Text = dgvPerson.Rows[e.RowIndex].Cells[2].Value.ToString();
             }
+        }
+
+        private void btn_Reset_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Comming Soon!");
         }
     }
 }
