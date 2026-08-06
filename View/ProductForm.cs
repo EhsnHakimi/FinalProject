@@ -30,6 +30,10 @@ namespace View
         private void btnRefresh_Click(object sender, EventArgs e)
         {
             dgvProduct.DataSource = _productApplicationService.GetAllProduct();
+            btnSave.Enabled =true;
+            btnUpdate.Enabled =true;
+            btnDelete.Enabled =true;
+            btn_Reset.Enabled =true;
             MessageBox.Show("fetching is done!");
         }
 
@@ -43,6 +47,9 @@ namespace View
             };
             _productApplicationService.Post(postProductDto);
             dgvProduct.DataSource = _productApplicationService.GetAllProduct();
+            btnUpdate.Enabled =false;
+            btnDelete.Enabled =false;
+            btn_Reset.Enabled =false;
             MessageBox.Show("saving is done!");
 
         }
@@ -58,6 +65,9 @@ namespace View
             };
             _productApplicationService.Update(updateProductDto);
             dgvProduct.DataSource = _productApplicationService.GetAllProduct();
+            btnSave.Enabled = false;
+            btnDelete.Enabled = false;
+            btn_Reset.Enabled = false;
             MessageBox.Show("Updating is done!");
         }
 
@@ -76,6 +86,9 @@ namespace View
 
             _productApplicationService.Delete(deleteProductDto);
             dgvProduct.DataSource = _productApplicationService.GetAllProduct();
+            btnSave.Enabled = false;
+            btnUpdate.Enabled = false;
+            btn_Reset.Enabled = false;
             MessageBox.Show("Product Deleted Successfully!");
 
 
@@ -99,7 +112,11 @@ namespace View
 
         private void btn_Reset_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Comming Soon!");
+            _productApplicationService.ResetCounter();
+
+            dgvProduct.DataSource = _productApplicationService.GetAllProduct();
+
+            MessageBox.Show("Counter Reseted Successfully!");
         }
     }
 }

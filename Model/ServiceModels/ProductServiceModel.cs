@@ -1,4 +1,5 @@
-﻿using Model.DomainModels;
+﻿using Microsoft.EntityFrameworkCore;
+using Model.DomainModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -116,6 +117,17 @@ namespace Model.ServiceModels
                         context.Dispose();
                     }
                 }
+            }
+        }
+        #endregion
+        #region [- ResetCounter() -]
+        public void ResetCounter()
+        {
+            using (var context = new FinalProjectDbContext())
+            {
+            context.Database.ExecuteSqlRaw(@"
+            DELETE FROM Product;
+            DBCC CHECKIDENT ('Product', RESEED, 0);");
             }
         }
         #endregion

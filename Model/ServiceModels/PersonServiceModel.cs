@@ -1,4 +1,6 @@
-﻿using Model.DomainModels;
+﻿using Microsoft.EntityFrameworkCore;
+using Model.DomainModels;
+using Microsoft.EntityFrameworkCore;
 
 
 namespace Model.ServiceModels
@@ -113,6 +115,18 @@ namespace Model.ServiceModels
                         context.Dispose();
                     }
                 }
+            }
+        }
+        #endregion
+
+        #region [- ResetCounter() -]
+        public void ResetCounter()
+        {
+            using (var context = new FinalProjectDbContext())
+            {
+            context.Database.ExecuteSqlRaw(@"
+            DELETE FROM Person;
+            DBCC CHECKIDENT ('Person', RESEED, 0);");
             }
         } 
         #endregion

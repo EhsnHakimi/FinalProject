@@ -75,5 +75,12 @@ namespace Service
             _productServiceModel.Delete(product);
         }
         #endregion
+
+        #region [- ResetCounter() -]
+        public void ResetCounter()
+        {
+            _productServiceModel.ResetCounter();
+        }
+        #endregion
     }
 }

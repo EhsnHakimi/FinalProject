@@ -70,6 +70,13 @@ namespace Service
               Id= deletePersonDto.Id,
             };
             _personServiceModel.Delete(person);
+        }
+        #endregion
+
+        #region [- ResetCounter() -]
+        public void ResetCounter()
+        {
+            _personServiceModel.ResetCounter();
         } 
         #endregion
     }
